@@ -76,13 +76,13 @@ ingredients_input = st.text_input(
 # 2. 新增：調料選擇與動態自訂新增 (Data Editor 機制)
 st.write("🧂 **現有調味料（可多選，若無你想用的，請點擊表格下方 ➕ 號自行新增）**")
 default_seasonings = [
-    {"調味料": "鹽巴", "我有": True},
-    {"調味料": "醬油", "我有": True},
+    {"調味料": "鹽巴", "我有": False},
+    {"調味料": "醬油", "我有": False},
     {"調味料": "烏醋", "我有": False},
     {"調味料": "白醋", "我有": False},
     {"調味料": "砂糖", "我有": False},
-    {"調味料": "胡椒粉", "我有": False},
-    {"調味料": "大蒜", "我有": False},
+    {"調味料": "辣椒", "我有": False},
+    {"調味料": "胡椒粉", "我有": False}
 ]
 # 使用 data_editor 讓使用者可以自由勾選與自由增加行數
 edited_seasonings_df = st.data_editor(
@@ -98,7 +98,7 @@ chosen_seasonings = [row["調味料"] for row in edited_seasonings_df if row.get
 # 3. 新增：廚具選擇與動態自訂新增
 st.write("⚡ **現有廚具設備（可多選，若無你想用的，請點擊表格下方 ➕ 號自行新增）**")
 default_tools = [
-    {"廚具": "瓦斯爐/平底鍋", "我有": True},
+    {"廚具": "瓦斯爐/平底鍋", "我有": False},
     {"廚具": "電鍋", "我有": False},
     {"廚具": "氣炸鍋", "我有": False},
     {"廚具": "微波爐", "我有": False},
