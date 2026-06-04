@@ -62,7 +62,7 @@ recipe_chain = prompt | structured_model
 st.set_page_config(page_title="食譜生成器", page_icon="🍳", layout="centered")
 
 st.title("🍳 食譜自動生成 APP")
-st.write("利用 Gemini 驅動，輸入冰箱碎片食材與現有調料，精準媒合拒絕浪費！")
+st.write("輸入冰箱碎片食材與現有調料，精準媒合拒絕浪費！")
 st.markdown("---")
 
 st.subheader("📌 第一步：填入你的廚房現況")
