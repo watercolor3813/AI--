@@ -4,7 +4,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from pydantic import BaseModel, Field
 
 # ==========================================
-# 1. 初始化模型 (正式切換為 Gemini 3.1 核心)
+# 1. 初始化模型
 # ==========================================
 GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
 
@@ -15,7 +15,7 @@ model = ChatGoogleGenerativeAI(
 )
 
 # ==========================================
-# 2. 定義結構化輸出格式 (Pydantic 模型)
+# 2. 定義結構化輸出格式
 # ==========================================
 class Recipe(BaseModel):
     flavor_analysis: str = Field(description="大廚內心獨白：分析使用者食材與現有調料、廚具的搭配性。說明哪些食材適合這道菜、哪些不搭需捨棄。")
@@ -39,7 +39,7 @@ class Recipe(BaseModel):
 structured_model = model.with_structured_output(Recipe)
 
 # ==========================================
-# 3. 建立提示詞範本 (Prompt Engineering)
+# 3. 建立提示詞範本
 # ==========================================
 prompt = ChatPromptTemplate.from_messages([
     ("system", (
@@ -61,7 +61,7 @@ recipe_chain = prompt | structured_model
 # ==========================================
 st.set_page_config(page_title="食譜生成器", page_icon="🍳", layout="centered")
 
-st.title("🍳 食譜自動生成 APP")
+st.title("🍳 食譜自動生成")
 st.write("輸入冰箱碎片食材與現有調料，精準媒合拒絕浪費！")
 st.markdown("---")
 
@@ -70,10 +70,10 @@ st.subheader("📌 第一步：填入你的廚房現況")
 # 1. 食材輸入
 ingredients_input = st.text_input(
     "🔍 冰箱還剩什麼食材？", 
-    placeholder="例如：高麗菜、吃剩的烤雞、半盒雞蛋、碎肉末"
+    placeholder="例如：高麗菜、吃剩的烤雞、半盒雞蛋、豬絞肉......"
 )
 
-# 2. 新增：調料選擇與動態自訂新增 (Data Editor 機制)
+# 2. 新增：調料選擇與動態自訂新增
 st.write("🧂 **現有調味料（可多選，若無你想用的，請點擊表格下方 ➕ 號自行新增）**")
 default_seasonings = [
     {"調味料": "鹽巴", "我有": False},
@@ -84,10 +84,10 @@ default_seasonings = [
     {"調味料": "辣椒", "我有": False},
     {"調味料": "胡椒粉", "我有": False}
 ]
-# 使用 data_editor 讓使用者可以自由勾選與自由增加行數
+# 使用者可以自由勾選與自由增加行數
 edited_seasonings_df = st.data_editor(
     default_seasonings,
-    num_rows="dynamic", # 👈 允許動態增加多行
+    num_rows="dynamic", # 允許動態增加多行
     column_config={"我有": st.column_config.CheckboxColumn(required=True)},
     key="seasoning_editor"
 )
@@ -107,7 +107,7 @@ default_tools = [
 ]
 edited_tools_df = st.data_editor(
     default_tools,
-    num_rows="dynamic", # 👈 允許動態增加多行
+    num_rows="dynamic", # 允許動態增加多行
     column_config={"我有": st.column_config.CheckboxColumn(required=True)},
     key="tools_editor"
 )
@@ -131,7 +131,6 @@ if st.button("開始魔術生成 ✨", type="primary"):
     else:
         with st.spinner("👩‍🍳 主廚正在翻看冰箱、認真構思食譜中..."):
             try:
-                # 執行鏈條，把調料、食材與自訂廚具全部打包丟給 Gemini
                 result = recipe_chain.invoke({
                     "ingredients": ingredients_input,
                     "seasonings": ", ".join(chosen_seasonings),
